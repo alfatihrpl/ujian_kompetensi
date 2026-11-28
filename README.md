@@ -7,23 +7,25 @@ transaksi (`jadwal`). Database: **`penjadwalan_kapal`**.
 ## 1. Buka brief ujian
 
 ```
-http://localhost/smk4/ujian_kompetensi/brief.php
+http://localhost/ujian_kompetensi/brief.php
 ```
-
-Alternatif Laragon: `http://smk4.test/ujian_kompetensi/brief.php`
 
 ## 2. Struktur
 
 ```
 ujian_kompetensi/
-├── index.php               # TUGAS: dashboard 2 kartu (isi sendiri)
+├── index.php               # dashboard kapal aktif + jadwal bulan ini
 ├── brief.php               # soal ujian (baca ini dulu)
 ├── contoh.php              # contoh transaksi (penjualan) — pola acuan
 ├── contoh_laporan.php      # contoh laporan (penjualan) — pola acuan
-├── kapal.php               # BONUS: daftar kapal (disediakan lengkap)
-├── kapal_tambah.php        # BONUS: tambah kapal (disediakan lengkap)
-├── kapal_edit.php          # BONUS: TUGAS siswa (ubah kapal)
-├── kapal_hapus.php         # BONUS: TUGAS siswa (hapus kapal + cek jadwal)
+├── kapal.php               # daftar dan pencarian kapal
+├── kapal_tambah.php        # tambah kapal
+├── kapal_edit.php          # ubah data kapal
+├── kapal_hapus.php         # hapus kapal (ditolak jika sudah dipakai jadwal)
+├── jadwal.php              # daftar jadwal + JOIN nama kapal
+├── jadwal_tambah.php       # form tambah jadwal
+├── jadwal_detail.php       # detail jadwal
+├── laporan_jadwal.php      # laporan + filter + total + cetak
 ├── config/
 │   └── database.php        # koneksi ke penjadwalan_kapal
 ├── partials/
@@ -41,10 +43,10 @@ ujian_kompetensi/
 1. Restore `database/penjadwalan_kapal.sql` lewat phpMyAdmin.
 2. Cek koneksi di `config/database.php` (user `root`, password kosong).
 3. Baca `brief.php`, lalu pelajari pola di `contoh.php` dan `contoh_laporan.php`.
-4. Buat **transaksi**: `jadwal.php` (JOIN) → `jadwal_tambah.php` (dropdown) → `jadwal_detail.php`.
-5. Isi **dashboard** `index.php` (2 kartu data agregasi).
-6. Buat **laporan** `laporan_jadwal.php` (filter + JOIN + SUM + cetak).
-7. (Bonus) Lengkapi `kapal_edit.php` dan `kapal_hapus.php`.
+4. Kelola **transaksi**: `jadwal.php` (JOIN) → `jadwal_tambah.php` (dropdown) → `jadwal_detail.php`.
+5. Lihat **dashboard** `index.php` (kapal aktif dan jadwal bulan ini).
+6. Gunakan **laporan** `laporan_jadwal.php` (filter kapal + JOIN + total pendapatan + cetak).
+7. Kelola master kapal melalui `kapal.php`, `kapal_tambah.php`, `kapal_edit.php`, dan `kapal_hapus.php`.
 
 ## 4. Pengumpulan via Git
 

@@ -1,13 +1,7 @@
 <?php
 // ============================================================
-// ujian_kompetensi/config/database.php
-// Koneksi database untuk aplikasi penjadwalan kapal.
-// Database: penjadwalan_kapal
-//   (hasil restore file database/penjadwalan_kapal.sql)
-//
-// Sesuaikan DB_USER / DB_PASS dengan server lokal kalian:
-//   XAMPP   : user root, password kosong
-//   Laragon : user root, password kosong
+// Koneksi MySQL untuk aplikasi penjadwalan kapal.
+// Impor database/penjadwalan_kapal.sql sebelum menjalankan aplikasi.
 // ============================================================
 
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -22,13 +16,14 @@ $koneksi = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 if (!$koneksi) {
     $pesan = htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, 'UTF-8');
     die(
-        '<div class="container py-5">' .
-        '<div class="alert alert-danger">' .
-        '<h1 class="h4">Koneksi database gagal</h1>' .
+        '<h2>Koneksi database gagal</h2>' .
         '<p>Pesan MySQL: <strong>' . $pesan . '</strong></p>' .
-        '<p>Periksa MySQL sudah menyala dan database <code>penjadwalan_kapal</code> ' .
-        'sudah di-restore dari <code>database/penjadwalan_kapal.sql</code>.</p>' .
-        '</div></div>'
+        '<p>Periksa tiga hal ini:</p>' .
+        '<ol>' .
+        '<li>MySQL sudah menyala (Laragon: Start All, XAMPP: Start MySQL).</li>' .
+        '<li>Database <code>penjadwalan_kapal</code> sudah diimpor dari <code>database/penjadwalan_kapal.sql</code>.</li>' .
+        '<li>User <code>root</code> dan password di <code>config/database.php</code> sudah benar.</li>' .
+        '</ol>'
     );
 }
 

@@ -1,13 +1,13 @@
 <?php
 // ============================================================
 // ujian_kompetensi/kapal.php
-// Daftar kapal (BONUS: halaman ini sudah disediakan lengkap).
-// Tugas siswa: lengkapi kapal_edit.php dan kapal_hapus.php.
+// Daftar dan pengelolaan master kapal.
 // ============================================================
 
 require __DIR__ . '/config/database.php';
 
-$cari = trim($_GET['cari'] ?? '');
+$cariRaw = $_GET['cari'] ?? '';
+$cari = is_string($cariRaw) ? trim($cariRaw) : '';
 $errorTabel = '';
 
 if ($cari !== '') {
@@ -25,8 +25,15 @@ if ($cari !== '') {
     } else {
         $kataKunci = '%' . $cari . '%';
         mysqli_stmt_bind_param($stmt, 'ss', $kataKunci, $kataKunci);
-        mysqli_stmt_execute($stmt);
-        $hasil = mysqli_stmt_get_result($stmt);
+        if (!mysqli_stmt_execute($stmt)) {
+            $errorTabel = mysqli_stmt_error($stmt);
+            $hasil = false;
+        } else {
+            $hasil = mysqli_stmt_get_result($stmt);
+            if (!$hasil) {
+                $errorTabel = mysqli_stmt_error($stmt);
+            }
+        }
         mysqli_stmt_close($stmt);
     }
 } else {
@@ -71,12 +78,20 @@ require __DIR__ . '/partials/header.php';
 <?php if ($errorTabel !== ''): ?>
   <div class="alert alert-danger">
     <strong>Tabel kapal belum bisa dibaca.</strong>
-    <div class="small mt-1">Pesan MySQL: <?= htmlspecialchars($errorTabel) ?></div>
+    <div class="small mt-1">Pesan MySQL: <?= htmlspecialchars($errorTabel, ENT_QUOTES, 'UTF-8') ?></div>
   </div>
 <?php endif; ?>
 
-<?php if ($status === 'simpan'): ?>
-  <div class="alert alert-success">Data kapal berhasil disimpan.</div>
+<?php if (in_array($status, ['simpan', 'ubah', 'hapus'], true)): ?>
+  <div class="alert alert-success">
+    <?php if ($status === 'simpan'): ?>
+      Data kapal berhasil ditambahkan.
+    <?php elseif ($status === 'ubah'): ?>
+      Data kapal berhasil diperbarui.
+    <?php else: ?>
+      Data kapal berhasil dihapus
+    <?php endif; ?>
+  </div>
 <?php endif; ?>
 
 <div class="card mb-4">
@@ -120,9 +135,9 @@ require __DIR__ . '/partials/header.php';
         <?php else: ?>
           <?php foreach ($daftar as $k): ?>
             <tr>
-              <td><code><?= htmlspecialchars($k['kode_kapal']) ?></code></td>
-              <td><?= htmlspecialchars($k['nama_kapal']) ?></td>
-              <td><?= htmlspecialchars($k['jenis']) ?></td>
+              <td><code><?= htmlspecialchars($k['kode_kapal'], ENT_QUOTES, 'UTF-8') ?></code></td>
+              <td><?= htmlspecialchars($k['nama_kapal'], ENT_QUOTES, 'UTF-8') ?></td>
+              <td><?= htmlspecialchars($k['jenis'], ENT_QUOTES, 'UTF-8') ?></td>
               <td class="text-end"><?= number_format((int) $k['kapasitas'], 0, ',', '.') ?></td>
               <td>
                 <?php if ($k['status'] === 'aktif'): ?>
@@ -145,13 +160,6 @@ require __DIR__ . '/partials/header.php';
       </tbody>
     </table>
   </div>
-</div>
-
-<div class="alert alert-info mt-4 mb-0">
-  <strong>Tugas bonus kalian:</strong> lengkapi
-  <a class="alert-link" href="kapal_edit.php">kapal_edit.php</a> (ubah data) dan
-  <a class="alert-link" href="kapal_hapus.php">kapal_hapus.php</a> (hapus data,
-  dengan pengecekan apakah kapal sudah dipakai di tabel <code>jadwal</code>).
 </div>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>

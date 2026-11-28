@@ -220,21 +220,19 @@ require __DIR__ . '/partials/header.php';
           </select>
         </div>
 
-        <!-- DATE (padanan ujian = tanggal keberangkatan) -->
         <div class="col-md-3">
           <label class="form-label" for="tanggal">Tanggal</label>
           <input class="form-control" id="tanggal" type="date" name="tanggal"
                  value="<?= htmlspecialchars($fTanggal) ?>" required>
         </div>
 
-        <!-- TIME (padanan ujian = jam berangkat/tiba) -->
+       
         <div class="col-md-3">
           <label class="form-label" for="jam">Jam</label>
           <input class="form-control" id="jam" type="time" name="jam"
                  value="<?= htmlspecialchars($fJam) ?>" required>
         </div>
 
-        <!-- RADIO (padanan ujian = status jadwal) -->
         <div class="col-md-6">
           <label class="form-label d-block">Metode Bayar</label>
           <div class="form-check form-check-inline">

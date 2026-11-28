@@ -4,7 +4,7 @@
 // Brief / soal ujian kompetensi — dibaca oleh SISWA.
 // Halaman ini berdiri sendiri (tidak memakai partials) supaya
 // tetap bisa dibuka walau halaman aplikasi belum dibuat.
-// Akses: http://localhost/smk4/ujian_kompetensi/brief.php
+// Akses: http://localhost/ujian_kompetensi/brief.php
 // ============================================================
 ?>
 <!DOCTYPE html>
